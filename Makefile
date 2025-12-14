@@ -14,10 +14,14 @@ stop:
 clean: stop
 	docker rmi soldatovdev/mikrotik-netwatch-gateway || true
 
-# Build and push to Docker Hub
+# Build and push to Docker Hub (multi-platform)
 push:
-	docker build -t soldatovdev/mikrotik-netwatch-gateway .
-	docker push soldatovdev/mikrotik-netwatch-gateway
+	@if ! docker buildx ls | grep -q "multiplatform-builder"; then \
+		docker buildx create --name multiplatform-builder --use --bootstrap; \
+	else \
+		docker buildx use multiplatform-builder; \
+	fi
+	docker buildx build --platform linux/amd64,linux/arm64 -t soldatovdev/mikrotik-netwatch-gateway --push .
 
 # Development commands
 dev-build:
