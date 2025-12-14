@@ -1,7 +1,7 @@
 services:
-  netwatch-gateway:
-    build: .
-    container_name: netwatch-gateway-app
+  mikrotik-netwatch-gateway:
+    build: . # soldatovdev/mikrotik-netwatch-gateway
+    container_name: mikrotik-netwatch-gateway
     ports:
       - "8090:80"
     environment:
