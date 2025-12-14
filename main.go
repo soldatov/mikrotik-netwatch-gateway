@@ -38,8 +38,10 @@ func main() {
 			return
 		}
 
-		// Set response headers
-		w.Header().Set("Content-Type", "application/json")
+		// Set Content-Type from target response
+		if contentType := resp.Header.Get("Content-Type"); contentType != "" {
+			w.Header().Set("Content-Type", contentType)
+		}
 		w.WriteHeader(resp.StatusCode)
 
 		// Return the response body
