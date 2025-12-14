@@ -24,7 +24,7 @@ dev-build:
 	go build -o netwatch-gateway .
 
 dev-run:
-	GET_REQUEST=http://localhost:8080/isDisabled ./netwatch-gateway
+	GET_REQUEST=http://host.docker.internal:8080/isDisabled ./netwatch-gateway
 
 # Test the running application
 test:

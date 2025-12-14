@@ -5,5 +5,5 @@ services:
     ports:
       - "8090:80"
     environment:
-      - GET_REQUEST=http://localhost:8080/isDisabled
+      - GET_REQUEST=http://host.docker.internal:8080/isDisabled
 
